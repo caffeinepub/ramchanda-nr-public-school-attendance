@@ -76,6 +76,10 @@ export default {
                 'school-amber': 'oklch(var(--school-amber))',
                 'school-violet': 'oklch(var(--school-violet))',
                 'app-bg': 'oklch(var(--app-bg))',
+                'school-blue': 'oklch(var(--school-blue))',
+                'school-pink': 'oklch(var(--school-pink))',
+                'school-green': 'oklch(var(--school-green))',
+                'school-orange': 'oklch(var(--school-orange))',
             },
             borderRadius: {
                 lg: 'var(--radius)',

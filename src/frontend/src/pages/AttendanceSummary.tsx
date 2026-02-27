@@ -1,12 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { useGetAllStudents, useGetAllStudentAttendanceRecords, useGetDailyAttendance } from '../hooks/useQueries';
 import { AttendanceStatus, Student } from '../backend';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Progress } from '@/components/ui/progress';
-import { BarChart3, Search, CalendarDays, Users, TrendingUp, User } from 'lucide-react';
+import { BarChart3, Search, CalendarDays, Users, TrendingUp, User, Trophy } from 'lucide-react';
 
 function dateNumToString(dateNum: bigint): string {
   const s = dateNum.toString();
@@ -94,16 +92,85 @@ export default function AttendanceSummary() {
       {!isLoading && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Total Students', value: students.length, color: 'from-school-teal to-teal-600', icon: <Users className="w-5 h-5" /> },
-            { label: 'Days Recorded', value: allDates.length, color: 'from-school-violet to-violet-600', icon: <CalendarDays className="w-5 h-5" /> },
-            { label: 'Boys', value: students.filter((s: Student) => s.gender === 'boy').length, color: 'from-teal-500 to-cyan-600', icon: <User className="w-5 h-5" /> },
-            { label: 'Girls', value: students.filter((s: Student) => s.gender === 'girl').length, color: 'from-school-coral to-rose-500', icon: <TrendingUp className="w-5 h-5" /> },
+            { label: 'Total Students', value: students.length, color: 'from-school-blue to-sky-500', icon: <Users className="w-5 h-5" /> },
+            { label: 'Days Recorded', value: allDates.length, color: 'from-school-violet to-purple-600', icon: <CalendarDays className="w-5 h-5" /> },
+            { label: 'Boys', value: students.filter((s: Student) => s.gender === 'boy').length, color: 'from-school-teal to-cyan-600', icon: <User className="w-5 h-5" /> },
+            { label: 'Girls', value: students.filter((s: Student) => s.gender === 'girl').length, color: 'from-school-pink to-rose-500', icon: <TrendingUp className="w-5 h-5" /> },
           ].map(({ label, value, color, icon }) => (
             <div key={label} className={`bg-gradient-to-br ${color} text-white rounded-xl px-4 py-3 shadow-md`}>
               <div className="flex items-center gap-2 mb-1 opacity-80">{icon}<span className="text-xs font-semibold">{label}</span></div>
               <div className="text-3xl font-extrabold">{value}</div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Star Students Leaderboard */}
+      {!isLoading && allDates.length > 0 && studentStats.some((s) => s.total > 0) && (
+        <div className="rounded-2xl overflow-hidden shadow-lg border border-school-amber/30">
+          {/* Leaderboard Header */}
+          <div className="bg-gradient-to-r from-school-amber to-school-orange px-5 py-4 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+              <Trophy className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h3 className="text-white font-extrabold text-lg leading-tight">⭐ Star Students</h3>
+              <p className="text-white/80 text-xs">Top 5 by attendance percentage</p>
+            </div>
+          </div>
+
+          {/* Leaderboard Rows */}
+          <div className="bg-white divide-y divide-gray-100">
+            {studentStats
+              .filter((s) => s.total > 0)
+              .sort((a, b) => b.percentage - a.percentage)
+              .slice(0, 5)
+              .map((stat, index) => {
+                const rank = index + 1;
+                const rankConfig = rank === 1
+                  ? { bg: 'bg-yellow-400', text: 'text-yellow-900', label: '🥇' }
+                  : rank === 2
+                  ? { bg: 'bg-gray-300', text: 'text-gray-700', label: '🥈' }
+                  : rank === 3
+                  ? { bg: 'bg-amber-600', text: 'text-white', label: '🥉' }
+                  : { bg: 'bg-sky-200', text: 'text-sky-800', label: `#${rank}` };
+
+                const progressColor = stat.percentage >= 90
+                  ? 'bg-gradient-to-r from-school-green to-emerald-500'
+                  : stat.percentage >= 75
+                  ? 'bg-gradient-to-r from-school-teal to-cyan-500'
+                  : 'bg-gradient-to-r from-school-orange to-amber-400';
+
+                const rowBg = rank === 1 ? 'bg-yellow-50' : rank === 2 ? 'bg-gray-50' : rank === 3 ? 'bg-amber-50' : 'bg-white';
+
+                return (
+                  <div key={stat.student.rollNumber.toString()} className={`flex items-center gap-3 px-5 py-3 ${rowBg}`}>
+                    {/* Rank Badge */}
+                    <span className={`w-8 h-8 rounded-full ${rankConfig.bg} ${rankConfig.text} flex items-center justify-center text-sm font-extrabold flex-shrink-0 shadow-sm`}>
+                      {rankConfig.label}
+                    </span>
+
+                    {/* Name + Gender */}
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-gray-800 text-sm truncate">
+                        {stat.student.name}
+                        <span className="ml-1.5 text-base">{stat.student.gender === 'boy' ? '👦' : '👧'}</span>
+                      </p>
+                      {/* Progress Bar */}
+                      <div className="mt-1 h-1.5 bg-gray-100 rounded-full overflow-hidden w-full max-w-xs">
+                        <div className={`h-full ${progressColor} rounded-full`} style={{ width: `${stat.percentage}%` }} />
+                      </div>
+                    </div>
+
+                    {/* Percentage */}
+                    <div className="flex-shrink-0 text-right">
+                      <span className="text-lg font-extrabold text-gray-800">{stat.percentage}%</span>
+                      <p className="text-xs text-gray-400">{stat.total} days</p>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
         </div>
       )}
 
@@ -131,7 +198,7 @@ export default function AttendanceSummary() {
 
           {isLoading ? (
             <div className="space-y-3">
-              {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-20 w-full rounded-xl" />)}
+              {(['a', 'b', 'c', 'd', 'e'] as const).map((k) => <Skeleton key={k} className="h-20 w-full rounded-xl" />)}
             </div>
           ) : filteredStats.length === 0 ? (
             <div className="text-center py-12 text-gray-400">
@@ -195,8 +262,9 @@ export default function AttendanceSummary() {
         {/* Date-wise Tab */}
         <TabsContent value="date-wise" className="mt-4 space-y-4">
           <div className="flex items-center gap-3">
-            <label className="text-sm font-semibold text-gray-600 flex-shrink-0">Select Date:</label>
+            <label htmlFor="summary-date" className="text-sm font-semibold text-gray-600 flex-shrink-0">Select Date:</label>
             <input
+              id="summary-date"
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
@@ -214,7 +282,7 @@ export default function AttendanceSummary() {
               </h3>
               {isLoading ? (
                 <div className="space-y-2">
-                  {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-12 w-full rounded-xl" />)}
+                  {(['a', 'b', 'c'] as const).map((k) => <Skeleton key={k} className="h-12 w-full rounded-xl" />)}
                 </div>
               ) : allDates.length === 0 ? (
                 <div className="text-center py-10 text-gray-400">
@@ -226,6 +294,7 @@ export default function AttendanceSummary() {
                   {allDates.map((date) => (
                     <button
                       key={date}
+                      type="button"
                       onClick={() => setSelectedDate(date)}
                       className="w-full text-left bg-white border-2 border-school-teal/20 hover:border-school-teal rounded-xl px-4 py-3 transition-all hover:shadow-md"
                     >
@@ -244,6 +313,7 @@ export default function AttendanceSummary() {
                   📅 {formatDisplayDate(selectedDate)}
                 </h3>
                 <button
+                  type="button"
                   onClick={() => setSelectedDate('')}
                   className="text-xs text-school-teal hover:underline font-semibold"
                 >
@@ -253,7 +323,7 @@ export default function AttendanceSummary() {
 
               {dailyLoading ? (
                 <div className="space-y-2">
-                  {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-12 w-full rounded-xl" />)}
+                  {(['a', 'b', 'c', 'd', 'e'] as const).map((k) => <Skeleton key={k} className="h-12 w-full rounded-xl" />)}
                 </div>
               ) : dailyRecords.length === 0 ? (
                 <div className="text-center py-10 text-gray-400">

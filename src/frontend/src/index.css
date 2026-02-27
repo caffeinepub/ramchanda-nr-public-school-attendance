@@ -63,11 +63,17 @@
     --sidebar-ring: 0.55 0.14 185;
 
     /* Custom school colors */
-    --school-teal: 0.55 0.14 185;
-    --school-coral: 0.65 0.22 25;
-    --school-amber: 0.72 0.18 75;
-    --school-violet: 0.55 0.22 290;
-    --app-bg: 0.97 0.008 85;
+    --school-teal: 0.55 0.16 190;
+    --school-coral: 0.62 0.18 25;
+    --school-amber: 0.78 0.17 75;
+    --school-violet: 0.52 0.2 280;
+    --app-bg: 0.97 0.01 260;
+
+    /* New vibrant school tokens */
+    --school-blue: 0.6 0.18 240;
+    --school-pink: 0.65 0.22 350;
+    --school-green: 0.6 0.18 140;
+    --school-orange: 0.7 0.19 55;
   }
 
   .dark {

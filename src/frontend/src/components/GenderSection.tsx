@@ -19,11 +19,10 @@ const STATUS_OPTIONS: { value: AttendanceStatus; label: string; color: string; b
 
 export default function GenderSection({ gender, students, attendance, onStatusChange, disabled }: GenderSectionProps) {
   const isBoy = gender === 'boy';
-  const sectionColor = isBoy ? 'from-school-teal to-teal-600' : 'from-school-coral to-rose-500';
-  const cardBorder = isBoy ? 'border-school-teal/30' : 'border-school-coral/30';
-  const headerBg = isBoy ? 'bg-gradient-to-r from-school-teal to-teal-600' : 'bg-gradient-to-r from-school-coral to-rose-500';
-  const rowHover = isBoy ? 'hover:bg-teal-50' : 'hover:bg-rose-50';
-  const badgeBg = isBoy ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800';
+  const cardBorder = isBoy ? 'border-school-blue/30' : 'border-school-pink/30';
+  const headerBg = isBoy ? 'bg-gradient-to-r from-school-blue to-school-teal' : 'bg-gradient-to-r from-school-pink to-school-coral';
+  const rowHover = isBoy ? 'hover:bg-blue-50' : 'hover:bg-pink-50';
+  const badgeBg = isBoy ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800';
 
   return (
     <div className={`rounded-2xl border-2 ${cardBorder} overflow-hidden shadow-md`}>
@@ -73,6 +72,7 @@ export default function GenderSection({ gender, students, attendance, onStatusCh
                   return (
                     <button
                       key={value}
+                      type="button"
                       onClick={() => !disabled && onStatusChange(rollNum, value)}
                       disabled={disabled}
                       className={`px-2.5 py-1 rounded-lg border-2 text-xs font-bold transition-all duration-150 ${

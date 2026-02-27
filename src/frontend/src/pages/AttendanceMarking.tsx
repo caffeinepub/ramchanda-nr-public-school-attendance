@@ -57,7 +57,7 @@ export default function AttendanceMarking() {
       setAttendance(defaultAttendance);
       setSaved(false);
     }
-  }, [existingRecords, students, selectedDate]);
+  }, [existingRecords, students]);
 
   const handleStatusChange = (rollNumber: number, status: AttendanceStatus) => {
     setAttendance((prev) => ({ ...prev, [rollNumber]: status }));
@@ -106,8 +106,9 @@ export default function AttendanceMarking() {
 
         {/* Date Picker */}
         <div className="flex items-center gap-3">
-          <label className="text-sm font-semibold text-gray-600">Date:</label>
+          <label htmlFor="attendance-date" className="text-sm font-semibold text-gray-600">Date:</label>
           <input
+            id="attendance-date"
             type="date"
             value={selectedDate}
             onChange={(e) => {
@@ -122,8 +123,8 @@ export default function AttendanceMarking() {
       </div>
 
       {/* Date Display */}
-      <div className="bg-gradient-to-r from-school-teal/10 to-school-violet/10 rounded-xl px-5 py-3 border border-school-teal/20">
-        <p className="text-school-teal font-semibold text-sm">
+      <div className="bg-gradient-to-r from-school-blue/10 to-school-pink/10 rounded-xl px-5 py-3 border border-school-blue/20">
+        <p className="text-school-blue font-semibold text-sm">
           📅 {formatDisplayDate(selectedDate)}
         </p>
       </div>
@@ -131,10 +132,10 @@ export default function AttendanceMarking() {
       {/* Stats Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: 'Total', value: students.length, color: 'bg-school-violet text-white', icon: '👥' },
-          { label: 'Present', value: presentCount, color: 'bg-green-500 text-white', icon: '✅' },
-          { label: 'Absent', value: absentCount, color: 'bg-red-500 text-white', icon: '❌' },
-          { label: 'Late', value: lateCount, color: 'bg-amber-500 text-white', icon: '⏰' },
+          { label: 'Total', value: students.length, color: 'bg-gradient-to-br from-school-violet to-purple-600 text-white', icon: '👥' },
+          { label: 'Present', value: presentCount, color: 'bg-gradient-to-br from-school-green to-emerald-600 text-white', icon: '✅' },
+          { label: 'Absent', value: absentCount, color: 'bg-gradient-to-br from-red-500 to-rose-600 text-white', icon: '❌' },
+          { label: 'Late', value: lateCount, color: 'bg-gradient-to-br from-school-orange to-amber-500 text-white', icon: '⏰' },
         ].map(({ label, value, color, icon }) => (
           <div key={label} className={`${color} rounded-xl px-4 py-3 text-center shadow-md`}>
             <div className="text-2xl font-extrabold">{value}</div>
