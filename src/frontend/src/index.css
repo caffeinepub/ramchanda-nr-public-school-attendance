@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* App background - warm off-white */
+    --background: 0.97 0.008 85;
+    --foreground: 0.18 0.02 260;
+
+    /* Cards */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 260;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 260;
+
+    /* Primary - school teal */
+    --primary: 0.55 0.14 185;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary */
+    --secondary: 0.94 0.02 185;
+    --secondary-foreground: 0.3 0.1 185;
+
+    /* Muted */
+    --muted: 0.94 0.01 260;
+    --muted-foreground: 0.55 0.02 260;
+
+    /* Accent - violet */
+    --accent: 0.92 0.04 290;
+    --accent-foreground: 0.35 0.15 290;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border / Input */
+    --border: 0.88 0.02 260;
+    --input: 0.88 0.02 260;
+    --ring: 0.55 0.14 185;
+
+    /* Charts */
+    --chart-1: 0.55 0.14 185;
+    --chart-2: 0.62 0.22 290;
+    --chart-3: 0.65 0.22 25;
+    --chart-4: 0.72 0.18 75;
+    --chart-5: 0.60 0.20 145;
+
+    /* Sidebar */
+    --sidebar: 0.97 0.008 85;
+    --sidebar-foreground: 0.18 0.02 260;
+    --sidebar-primary: 0.55 0.14 185;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.02 185;
+    --sidebar-accent-foreground: 0.3 0.1 185;
+    --sidebar-border: 0.88 0.02 260;
+    --sidebar-ring: 0.55 0.14 185;
+
+    /* Custom school colors */
+    --school-teal: 0.55 0.14 185;
+    --school-coral: 0.65 0.22 25;
+    --school-amber: 0.72 0.18 75;
+    --school-violet: 0.55 0.22 290;
+    --app-bg: 0.97 0.008 85;
+  }
+
+  .dark {
+    --background: 0.14 0.02 260;
+    --foreground: 0.95 0.01 260;
+    --card: 0.20 0.02 260;
+    --card-foreground: 0.95 0.01 260;
+    --popover: 0.24 0.02 260;
+    --popover-foreground: 0.95 0.01 260;
+    --primary: 0.65 0.14 185;
+    --primary-foreground: 0.10 0.02 260;
+    --secondary: 0.25 0.03 260;
+    --secondary-foreground: 0.90 0.01 260;
+    --muted: 0.25 0.02 260;
+    --muted-foreground: 0.65 0.02 260;
+    --accent: 0.30 0.06 290;
+    --accent-foreground: 0.90 0.01 260;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.65 0.14 185;
+    --chart-1: 0.65 0.14 185;
+    --chart-2: 0.70 0.22 290;
+    --chart-3: 0.72 0.22 25;
+    --chart-4: 0.78 0.18 75;
+    --chart-5: 0.68 0.20 145;
+    --sidebar: 0.20 0.02 260;
+    --sidebar-foreground: 0.95 0.01 260;
+    --sidebar-primary: 0.65 0.14 185;
+    --sidebar-primary-foreground: 0.10 0.02 260;
+    --sidebar-accent: 0.25 0.03 260;
+    --sidebar-accent-foreground: 0.90 0.01 260;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.65 0.14 185;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
